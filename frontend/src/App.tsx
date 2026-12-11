@@ -414,7 +414,7 @@ export default function App() {
             ? 'Prices shown are simulated for demonstration. Connect a real data source in the backend configuration.'
             : 'Prices come from the Aviasales Data API and reflect fares found by users in the last 48 hours. Check the final price when booking.'}
         </p>
-        <p><a href="https://github.com/Walker7071/FlightTracker" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p>
+        <p><a href="https://github.com/Walker7071/flight-tracker" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p>
       </footer>
 
       {authOpen && <AuthModal onClose={() => setAuthOpen(false)} onSuccess={onAuth} />}

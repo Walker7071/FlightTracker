@@ -1,6 +1,6 @@
 # FlightTracker
 
-[![CI](https://github.com/Walker7071/FlightTracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Walker7071/FlightTracker/actions/workflows/ci.yml)
+[![CI](https://github.com/Walker7071/flight-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Walker7071/flight-tracker/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F)
 ![React](https://img.shields.io/badge/React-19-61DAFB)
@@ -102,8 +102,8 @@ Design decisions worth a look:
 Requires Docker.
 
 ```bash
-git clone https://github.com/Walker7071/FlightTracker.git
-cd FlightTracker
+git clone https://github.com/Walker7071/flight-tracker.git
+cd flight-tracker
 docker compose up --build
 ```
 
