@@ -1,0 +1,94 @@
+iata,name,city,country,lat,lon
+WAW,Warsaw Chopin,Warsaw,Poland,52.1657,20.9671
+KRK,John Paul II Kraków-Balice,Kraków,Poland,50.0777,19.7848
+GDN,Gdańsk Lech Wałęsa,Gdańsk,Poland,54.3776,18.4662
+WRO,Wrocław Copernicus,Wrocław,Poland,51.1027,16.8858
+POZ,Poznań-Ławica,Poznań,Poland,52.4210,16.8263
+KTW,Katowice Pyrzowice,Katowice,Poland,50.4743,19.0800
+RZE,Rzeszów-Jasionka,Rzeszów,Poland,50.1100,22.0190
+SZZ,Szczecin Goleniów,Szczecin,Poland,53.5847,14.9022
+BZG,Bydgoszcz Ignacy Jan Paderewski,Bydgoszcz,Poland,53.0968,17.9777
+LUZ,Lublin,Lublin,Poland,51.2403,22.7133
+LCJ,Łódź Władysław Reymont,Łódź,Poland,51.7219,19.3981
+BCN,Barcelona El Prat,Barcelona,Spain,41.2974,2.0833
+MAD,Madrid Barajas,Madrid,Spain,40.4983,-3.5676
+AGP,Málaga,Málaga,Spain,36.6749,-4.4991
+ALC,Alicante-Elche,Alicante,Spain,38.2822,-0.5582
+PMI,Palma de Mallorca,Palma,Spain,39.5517,2.7388
+TFS,Tenerife South,Tenerife,Spain,28.0445,-16.5725
+VLC,Valencia,Valencia,Spain,39.4893,-0.4816
+IBZ,Ibiza,Ibiza,Spain,38.8729,1.3731
+LIS,Lisbon Humberto Delgado,Lisbon,Portugal,38.7742,-9.1342
+OPO,Porto Francisco Sá Carneiro,Porto,Portugal,41.2481,-8.6814
+FAO,Faro,Faro,Portugal,37.0144,-7.9659
+FCO,Rome Fiumicino,Rome,Italy,41.8003,12.2389
+MXP,Milan Malpensa,Milan,Italy,45.6306,8.7281
+BGY,Milan Bergamo,Bergamo,Italy,45.6739,9.7042
+VCE,Venice Marco Polo,Venice,Italy,45.5053,12.3519
+NAP,Naples,Naples,Italy,40.8860,14.2908
+CTA,Catania,Catania,Italy,37.4668,15.0664
+PSA,Pisa Galileo Galilei,Pisa,Italy,43.6839,10.3927
+BLQ,Bologna Guglielmo Marconi,Bologna,Italy,44.5354,11.2887
+CIA,Rome Ciampino,Rome,Italy,41.7994,12.5949
+CDG,Paris Charles de Gaulle,Paris,France,49.0097,2.5479
+ORY,Paris Orly,Paris,France,48.7233,2.3794
+NCE,Nice Côte d'Azur,Nice,France,43.6584,7.2159
+LYS,Lyon Saint-Exupéry,Lyon,France,45.7256,5.0811
+LHR,London Heathrow,London,United Kingdom,51.4700,-0.4543
+LGW,London Gatwick,London,United Kingdom,51.1537,-0.1821
+STN,London Stansted,London,United Kingdom,51.8860,0.2389
+LTN,London Luton,London,United Kingdom,51.8747,-0.3683
+MAN,Manchester,Manchester,United Kingdom,53.3537,-2.2750
+EDI,Edinburgh,Edinburgh,United Kingdom,55.9500,-3.3725
+DUB,Dublin,Dublin,Ireland,53.4264,-6.2499
+BER,Berlin Brandenburg,Berlin,Germany,52.3667,13.5033
+FRA,Frankfurt,Frankfurt,Germany,50.0379,8.5622
+MUC,Munich,Munich,Germany,48.3538,11.7861
+HAM,Hamburg,Hamburg,Germany,53.6304,9.9882
+DUS,Düsseldorf,Düsseldorf,Germany,51.2895,6.7668
+AMS,Amsterdam Schiphol,Amsterdam,Netherlands,52.3105,4.7683
+BRU,Brussels,Brussels,Belgium,50.9014,4.4844
+CRL,Brussels South Charleroi,Charleroi,Belgium,50.4592,4.4538
+ZRH,Zurich,Zurich,Switzerland,47.4647,8.5492
+GVA,Geneva,Geneva,Switzerland,46.2381,6.1089
+VIE,Vienna,Vienna,Austria,48.1103,16.5697
+PRG,Prague Václav Havel,Prague,Czechia,50.1008,14.2600
+BUD,Budapest Ferenc Liszt,Budapest,Hungary,47.4369,19.2556
+CPH,Copenhagen,Copenhagen,Denmark,55.6180,12.6508
+ARN,Stockholm Arlanda,Stockholm,Sweden,59.6519,17.9186
+OSL,Oslo Gardermoen,Oslo,Norway,60.1939,11.1004
+HEL,Helsinki-Vantaa,Helsinki,Finland,60.3172,24.9633
+KEF,Reykjavik Keflavík,Reykjavik,Iceland,63.9850,-22.6056
+ATH,Athens Eleftherios Venizelos,Athens,Greece,37.9364,23.9445
+HER,Heraklion,Heraklion,Greece,35.3397,25.1803
+SKG,Thessaloniki,Thessaloniki,Greece,40.5197,22.9709
+IST,Istanbul,Istanbul,Türkiye,41.2753,28.7519
+SAW,Istanbul Sabiha Gökçen,Istanbul,Türkiye,40.8986,29.3092
+AYT,Antalya,Antalya,Türkiye,36.8987,30.8005
+LCA,Larnaca,Larnaca,Cyprus,34.8751,33.6249
+MLA,Malta,Valletta,Malta,35.8575,14.4775
+OTP,Bucharest Henri Coandă,Bucharest,Romania,44.5711,26.0850
+SOF,Sofia,Sofia,Bulgaria,42.6952,23.4062
+ZAG,Zagreb,Zagreb,Croatia,45.7429,16.0688
+SPU,Split,Split,Croatia,43.5389,16.2980
+DBV,Dubrovnik,Dubrovnik,Croatia,42.5614,18.2682
+KBP,Kyiv Boryspil,Kyiv,Ukraine,50.3450,30.8947
+RIX,Riga,Riga,Latvia,56.9236,23.9711
+VNO,Vilnius,Vilnius,Lithuania,54.6341,25.2858
+TLL,Tallinn,Tallinn,Estonia,59.4133,24.8328
+JFK,New York John F. Kennedy,New York,United States,40.6413,-73.7781
+EWR,Newark Liberty,New York,United States,40.6895,-74.1745
+ORD,Chicago O'Hare,Chicago,United States,41.9742,-87.9073
+LAX,Los Angeles,Los Angeles,United States,33.9416,-118.4085
+MIA,Miami,Miami,United States,25.7959,-80.2870
+YYZ,Toronto Pearson,Toronto,Canada,43.6777,-79.6248
+DXB,Dubai,Dubai,United Arab Emirates,25.2532,55.3657
+DOH,Doha Hamad,Doha,Qatar,25.2731,51.6081
+TLV,Tel Aviv Ben Gurion,Tel Aviv,Israel,32.0114,34.8867
+CAI,Cairo,Cairo,Egypt,30.1219,31.4056
+HRG,Hurghada,Hurghada,Egypt,27.1783,33.7994
+SSH,Sharm El Sheikh,Sharm El Sheikh,Egypt,27.9773,34.3950
+RAK,Marrakech Menara,Marrakech,Morocco,31.6069,-8.0363
+BKK,Bangkok Suvarnabhumi,Bangkok,Thailand,13.6900,100.7501
+SIN,Singapore Changi,Singapore,Singapore,1.3644,103.9915
+HND,Tokyo Haneda,Tokyo,Japan,35.5494,139.7798

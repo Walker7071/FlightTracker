@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: flighttracker
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/flighttracker}
+    username: ${DB_USER:flighttracker}
+    password: ${DB_PASSWORD:flighttracker}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+
+server:
+  port: 8080
+  forward-headers-strategy: native
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+flighttracker:
+  # simulated (demo data) | travelpayouts (cached real prices from the Aviasales Data API)
+  price-provider: ${PRICE_PROVIDER:simulated}
+  currency: ${CURRENCY:PLN}
+  cache-ttl-seconds: ${PRICE_CACHE_TTL_SECONDS:300}
+  monitor:
+    enabled: ${MONITOR_ENABLED:true}
+    interval-seconds: ${MONITOR_INTERVAL_SECONDS:900}
+    initial-delay-seconds: 20
+  jwt:
+    # Base64 key, at least 256 bits (openssl rand -base64 32). Random key is generated when empty.
+    secret: ${JWT_SECRET:}
+    expiration-hours: 24
+  travelpayouts:
+    token: ${TRAVELPAYOUTS_TOKEN:}
+    marker: ${TRAVELPAYOUTS_MARKER:}
+  mail:
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:flighttracker@localhost}
+    app-url: ${APP_URL:http://localhost:8080}

@@ -1,0 +1,18 @@
+# build output
+backend/target/
+frontend/dist/
+frontend/node_modules/
+
+# local configuration and secrets
+.env
+*.env.local
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# logs
+*.log

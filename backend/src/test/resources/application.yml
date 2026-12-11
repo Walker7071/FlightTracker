@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:flighttracker;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+flighttracker:
+  price-provider: simulated
+  currency: PLN
+  monitor:
+    enabled: false
+  jwt:
+    secret: dGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtdGVzdC1zZWNyZXQtMTIzNA==
