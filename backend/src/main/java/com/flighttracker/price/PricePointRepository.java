@@ -9,11 +9,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PricePointRepository extends JpaRepository<PricePoint, Long> {
 
-    List<PricePoint> findByOriginAndDestinationAndDepartureDateAndObservedAtAfterOrderByObservedAtAsc(
-            String origin, String destination, LocalDate departureDate, Instant after);
+    List<PricePoint> findByOriginAndDestinationAndDepartureDateAndProviderAndObservedAtAfterOrderByObservedAtAsc(
+            String origin, String destination, LocalDate departureDate, String provider, Instant after);
 
-    Optional<PricePoint> findFirstByOriginAndDestinationAndDepartureDateOrderByObservedAtDesc(
-            String origin, String destination, LocalDate departureDate);
+    Optional<PricePoint> findFirstByOriginAndDestinationAndDepartureDateAndProviderOrderByObservedAtDesc(
+            String origin, String destination, LocalDate departureDate, String provider);
 
-    boolean existsByOriginAndDestinationAndDepartureDate(String origin, String destination, LocalDate departureDate);
+    boolean existsByOriginAndDestinationAndDepartureDateAndProvider(
+            String origin, String destination, LocalDate departureDate, String provider);
 }

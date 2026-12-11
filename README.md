@@ -10,7 +10,21 @@ A full-stack flight price tracker. Search a route and a date, see how the price 
 tell the app *"Warsaw → Lisbon on 10 Jan, tell me when it costs 500 PLN or less"* and it will watch the route in the
 background, then notify you **live in the browser and by e-mail** the moment the price reaches your limit.
 
-![FlightTracker](docs/screenshot.png)
+![FlightTracker: price history, offers and a price alert](docs/search.png)
+
+## Screenshots
+
+All screenshots use the built-in demo data (`PRICE_PROVIDER=simulated`) and a throw-away demo account.
+
+| | |
+|---|---|
+| **Alerts**: watching, below the limit, paused. Edit the limit, pause or delete. ![My alerts](docs/alerts.png) | **Live notifications**: the bell updates over Server-Sent Events the moment an alert fires. ![Notifications](docs/notifications.png) |
+| **Airport autocomplete**: by city, airport name or code, diacritics-insensitive. ![Autocomplete](docs/autocomplete.png) | **E-mail alerts**: caught by Mailpit in development, any SMTP server in production. ![E-mail](docs/email.png) |
+
+<p align="center">
+  <img src="docs/mobile.png" alt="Mobile layout" width="320"><br>
+  <em>Responsive layout on a phone.</em>
+</p>
 
 ## Features
 
@@ -126,8 +140,27 @@ All settings are environment variables; copy `.env.example` to `.env` for Docker
 | `JWT_SECRET` | random per start | Base64 key, ≥ 256 bit (`openssl rand -base64 32`). Set it in production, otherwise users must sign in again after each restart |
 | `MONITOR_INTERVAL_SECONDS` | `900` | How often watched routes are re-checked |
 | `PRICE_CACHE_TTL_SECONDS` | `300` | How long a search result is cached |
-| `MAIL_ENABLED`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_FROM` | off | SMTP for alert e-mails |
+| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`, `MAIL_SMTP_AUTH`, `MAIL_SMTP_STARTTLS` | Mailpit | SMTP for alert e-mails, see [Real e-mail](#real-e-mail) |
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | local Postgres | Database connection |
+
+### Real e-mail
+
+By default alert e-mails go to **Mailpit**, a fake inbox (http://localhost:8025), so nothing leaves your machine. To
+deliver to a real mailbox, put an SMTP account in `.env`. Example with Gmail (needs 2-step verification and an
+[app password](https://myaccount.google.com/apppasswords), not your normal password):
+
+```env
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=you@gmail.com
+MAIL_PASSWORD=your-16-character-app-password
+MAIL_FROM=you@gmail.com
+MAIL_SMTP_AUTH=true
+MAIL_SMTP_STARTTLS=true
+```
+
+Then `docker compose up -d --force-recreate backend`. Alerts are sent to the e-mail address the user registered with.
+`.env` is git-ignored; never commit it. A failing mail server never blocks alerts: the in-app notification is still stored.
 
 ## API overview
 

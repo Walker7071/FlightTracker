@@ -74,8 +74,8 @@ public class PriceService {
     public List<PricePoint> history(String origin, String destination, LocalDate date, int days) {
         Route route = validate(origin, destination, date);
         Instant since = Instant.now().minus(Duration.ofDays(Math.min(Math.max(days, 1), 90)));
-        return points.findByOriginAndDestinationAndDepartureDateAndObservedAtAfterOrderByObservedAtAsc(
-                route.origin(), route.destination(), route.date(), since);
+        return points.findByOriginAndDestinationAndDepartureDateAndProviderAndObservedAtAfterOrderByObservedAtAsc(
+                route.origin(), route.destination(), route.date(), provider.name(), since);
     }
 
     public static Optional<FlightOffer> cheapest(List<FlightOffer> offers) {
@@ -94,7 +94,8 @@ public class PriceService {
     }
 
     private void seedHistoryIfNew(Route route) {
-        if (points.existsByOriginAndDestinationAndDepartureDate(route.origin(), route.destination(), route.date())) {
+        if (points.existsByOriginAndDestinationAndDepartureDateAndProvider(route.origin(), route.destination(),
+                route.date(), provider.name())) {
             return;
         }
         Instant now = Instant.now();
@@ -107,8 +108,8 @@ public class PriceService {
     }
 
     private void record(FlightOffer offer) {
-        Optional<PricePoint> last = points.findFirstByOriginAndDestinationAndDepartureDateOrderByObservedAtDesc(
-                offer.origin(), offer.destination(), offer.departureDate());
+        Optional<PricePoint> last = points.findFirstByOriginAndDestinationAndDepartureDateAndProviderOrderByObservedAtDesc(
+                offer.origin(), offer.destination(), offer.departureDate(), offer.provider());
         boolean duplicate = last.isPresent()
                 && last.get().getPrice().compareTo(offer.price()) == 0
                 && last.get().getProvider().equals(offer.provider())
@@ -134,8 +135,9 @@ public class PriceService {
     /** Compares the current best price with the median of the last 30 days. */
     private Insight insight(Route route, BigDecimal current) {
         List<BigDecimal> prices = points
-                .findByOriginAndDestinationAndDepartureDateAndObservedAtAfterOrderByObservedAtAsc(
-                        route.origin(), route.destination(), route.date(), Instant.now().minus(Duration.ofDays(30)))
+                .findByOriginAndDestinationAndDepartureDateAndProviderAndObservedAtAfterOrderByObservedAtAsc(
+                        route.origin(), route.destination(), route.date(), provider.name(),
+                        Instant.now().minus(Duration.ofDays(30)))
                 .stream().map(PricePoint::getPrice).sorted().toList();
         if (prices.size() < 6) {
             return null;

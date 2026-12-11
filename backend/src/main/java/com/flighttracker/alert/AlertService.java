@@ -100,8 +100,8 @@ public class AlertService {
     /** Last known best price for a route, used to show the current state next to an alert. */
     @Transactional(readOnly = true)
     public Optional<PricePoint> latestPrice(PriceAlert alert) {
-        return points.findFirstByOriginAndDestinationAndDepartureDateOrderByObservedAtDesc(
-                alert.getOrigin(), alert.getDestination(), alert.getDepartureDate());
+        return points.findFirstByOriginAndDestinationAndDepartureDateAndProviderOrderByObservedAtDesc(
+                alert.getOrigin(), alert.getDestination(), alert.getDepartureDate(), prices.providerName());
     }
 
     /** Applies a freshly observed best offer to every active alert on that route. Returns how many fired. */

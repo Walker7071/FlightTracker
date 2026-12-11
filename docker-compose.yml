@@ -36,9 +36,15 @@ services:
       TRAVELPAYOUTS_TOKEN: ${TRAVELPAYOUTS_TOKEN:-}
       TRAVELPAYOUTS_MARKER: ${TRAVELPAYOUTS_MARKER:-}
       MONITOR_INTERVAL_SECONDS: ${MONITOR_INTERVAL_SECONDS:-900}
-      MAIL_ENABLED: "true"
-      MAIL_HOST: mailpit
-      MAIL_PORT: "1025"
+      # Default: Mailpit (fake inbox, http://localhost:8025). For real e-mail set MAIL_* in .env, see README.
+      MAIL_ENABLED: ${MAIL_ENABLED:-true}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_SMTP_STARTTLS: ${MAIL_SMTP_STARTTLS:-false}
+      MAIL_FROM: ${MAIL_FROM:-flighttracker@localhost}
       APP_URL: http://localhost:${FRONTEND_PORT:-3000}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
